@@ -4,8 +4,8 @@ import { useAuth } from '../../core/hooks/useAuth';
 import { api } from '../../core/api/client';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
-import { 
-  User, Mail, Phone, ShieldCheck, ShieldAlert, Sparkles, 
+import {
+  User, Mail, Phone, ShieldCheck, ShieldAlert, Sparkles,
   Upload, FileText, CheckCircle, AlertTriangle, Eye, ArrowLeft, Loader2, Camera,
   CreditCard
 } from 'lucide-react';
@@ -67,7 +67,7 @@ export default function ProfilePage() {
     if (user) {
       setName(user.name || '');
       setPhoneNumber(user.phoneNumber || '');
-      
+
       // Pre-fill KYC details if they exist in PENDING or VERIFIED state
       if (user.kycDetails) {
         setAadharNumber(user.kycDetails.aadharNumber || '');
@@ -273,7 +273,7 @@ export default function ProfilePage() {
     if (cleanNum.length <= visibleDigits) return cleanNum;
     const masked = 'X'.repeat(cleanNum.length - visibleDigits);
     const visible = cleanNum.slice(-visibleDigits);
-    
+
     // Format Aadhar specifically as XXXX-XXXX-1234
     if (cleanNum.length === 12) {
       return `XXXX-XXXX-${visible}`;
@@ -295,7 +295,7 @@ export default function ProfilePage() {
   const handleSavePayout = async (e) => {
     e.preventDefault();
     setIsSavingPayout(true);
-    
+
     if (payoutType === 'bank') {
       if (!accountHolderName.trim() || !accountNumber.trim() || !ifscCode.trim()) {
         toast.error('All bank account details are required.');
@@ -361,7 +361,6 @@ export default function ProfilePage() {
         return {
           bg: 'bg-amber-50 border-amber-200 text-amber-800',
           badge: 'bg-amber-500 text-white',
-          icon: <Loader2 className="h-6 w-6 text-amber-600 animate-spin" />,
           title: 'KYC Verification Pending',
           desc: 'Documents submitted. Our moderation desk is currently validating your inputs. Usually completed within 24 hours.'
         };
@@ -371,7 +370,7 @@ export default function ProfilePage() {
           badge: 'bg-red-600 text-white',
           icon: <ShieldAlert className="h-6 w-6 text-red-600" />,
           title: 'KYC Rejected / Action Required',
-          desc: user.kycDetails?.rejectionReason 
+          desc: user.kycDetails?.rejectionReason
             ? `Your verification failed. Reason: ${user.kycDetails.rejectionReason}. Please correct details and re-submit.`
             : 'Your verification failed. One or more documents were blurry or invalid. Please re-submit valid credentials.'
         };
@@ -391,7 +390,7 @@ export default function ProfilePage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 bg-bgmain min-h-[calc(100vh-80px)]">
-      
+
       {/* Back to Home Header */}
       <div className="mb-6">
         <button
@@ -404,11 +403,11 @@ export default function ProfilePage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
+
         {/* Left Side: Avatar & Identity Card */}
         <div className="space-y-6">
           <div className="bg-white rounded-3xl border border-gray-150 p-8 shadow-md flex flex-col items-center text-center space-y-6">
-            
+
             {/* Profile Avatar Image Upload container */}
             <div className="relative group cursor-pointer">
               <div className="h-28 w-28 bg-gradient-to-tr from-accent to-accent-light text-white rounded-full flex items-center justify-center text-4xl font-black shadow-lg shadow-accent/15 border-2 border-white ring-4 ring-accent/10 overflow-hidden">
@@ -478,10 +477,9 @@ export default function ProfilePage() {
                 <span className="font-extrabold text-gray-900">{cibil} / 900</span>
               </div>
               <div className="w-full bg-gray-150 h-2 rounded-full overflow-hidden">
-                <div 
-                  className={`h-full rounded-full transition-all duration-500 ${
-                    cibil >= 750 ? 'bg-green-600' : cibil >= 650 ? 'bg-yellow-500' : 'bg-red-500'
-                  }`}
+                <div
+                  className={`h-full rounded-full transition-all duration-500 ${cibil >= 750 ? 'bg-green-600' : cibil >= 650 ? 'bg-yellow-500' : 'bg-red-500'
+                    }`}
                   style={{ width: `${((cibil - 300) / 600) * 100}%` }}
                 ></div>
               </div>
@@ -496,7 +494,7 @@ export default function ProfilePage() {
 
         {/* Right Side: Tabular Edit Account Details and KYC Document Forms */}
         <div className="lg:col-span-2 space-y-8">
-          
+
           {/* Section 1: Edit profile details */}
           <div className="bg-white rounded-3xl border border-gray-150 p-8 shadow-md">
             <h3 className="text-lg font-bold text-primary border-b border-gray-100 pb-3 mb-6 flex items-center gap-2">
@@ -509,7 +507,7 @@ export default function ProfilePage() {
                 {profileSuccessMsg}
               </div>
             )}
-            
+
             {profileErrorMsg && (
               <div className="bg-red-50 border border-red-200 text-red-700 text-xs font-semibold px-4 py-3 rounded-xl mb-4">
                 {profileErrorMsg}
@@ -517,7 +515,7 @@ export default function ProfilePage() {
             )}
 
             <form onSubmit={handleSaveProfile} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              
+
               {/* Name Field */}
               <div>
                 <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wider">Full Name</label>
@@ -595,7 +593,7 @@ export default function ProfilePage() {
                 {kycSuccessMsg}
               </div>
             )}
-            
+
             {kycErrorMsg && (
               <div className="bg-red-50 border border-red-200 text-red-700 text-xs font-semibold px-4 py-3 rounded-xl mb-6">
                 {kycErrorMsg}
@@ -610,7 +608,7 @@ export default function ProfilePage() {
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  
+
                   {/* Aadhar Number Input */}
                   <div>
                     <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wider">Aadhar Card Number (12 digits)</label>
@@ -640,12 +638,12 @@ export default function ProfilePage() {
                           className="hidden"
                         />
                       </label>
-                      
+
                       {aadharPreview && (
-                        <a 
-                          href={aadharPreview} 
-                          target="_blank" 
-                          rel="noreferrer" 
+                        <a
+                          href={aadharPreview}
+                          target="_blank"
+                          rel="noreferrer"
                           className="p-2.5 bg-gray-100 text-accent hover:bg-accent/10 border border-gray-250 rounded-xl"
                           title="View Uploaded File"
                         >
@@ -684,12 +682,12 @@ export default function ProfilePage() {
                           className="hidden"
                         />
                       </label>
-                      
+
                       {panPreview && (
-                        <a 
-                          href={panPreview} 
-                          target="_blank" 
-                          rel="noreferrer" 
+                        <a
+                          href={panPreview}
+                          target="_blank"
+                          rel="noreferrer"
                           className="p-2.5 bg-gray-100 text-accent hover:bg-accent/10 border border-gray-250 rounded-xl"
                           title="View Uploaded File"
                         >
@@ -728,7 +726,7 @@ export default function ProfilePage() {
                           className="w-full px-3 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-accent"
                         />
                       </div>
-                      
+
                       <div className="md:col-span-2">
                         <label className="block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wider">Upload Copy of Selected ID</label>
                         <div className="flex items-center gap-3 max-w-md">
@@ -743,12 +741,12 @@ export default function ProfilePage() {
                               className="hidden"
                             />
                           </label>
-                          
+
                           {otherDocPreview && (
-                            <a 
-                              href={otherDocPreview} 
-                              target="_blank" 
-                              rel="noreferrer" 
+                            <a
+                              href={otherDocPreview}
+                              target="_blank"
+                              rel="noreferrer"
                               className="p-2.5 bg-gray-100 text-accent hover:bg-accent/10 border border-gray-250 rounded-xl"
                             >
                               <Eye className="h-4 w-4" />
@@ -792,7 +790,7 @@ export default function ProfilePage() {
 
                 <div className="bg-gray-50 border border-gray-150 p-6 rounded-2xl space-y-4">
                   <h4 className="text-xs font-bold text-gray-800 uppercase tracking-wide">Submitted Details</h4>
-                  
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-medium">
                     <div className="bg-white p-3 rounded-xl border border-gray-100">
                       <p className="text-[10px] text-gray-400 font-bold uppercase">Aadhar Card Number</p>
@@ -830,7 +828,7 @@ export default function ProfilePage() {
 
                 <div className="bg-gray-50 border border-gray-150 p-6 rounded-2xl space-y-4">
                   <h4 className="text-xs font-bold text-gray-800 uppercase tracking-wide">Verified Details</h4>
-                  
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-medium">
                     <div className="bg-white p-3 rounded-xl border border-gray-100">
                       <p className="text-[10px] text-gray-400 font-bold uppercase">Aadhar Card Number</p>
@@ -885,7 +883,7 @@ export default function ProfilePage() {
                       <h4 className="text-xs font-bold text-gray-800 uppercase tracking-wide">Linked Destination</h4>
                       <span className="text-[10px] px-2 py-0.5 bg-green-600 text-white font-extrabold rounded-full uppercase">Verified</span>
                     </div>
-                    
+
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-medium">
                       {user.payoutDetails.accountNumber ? (
                         <>
@@ -939,22 +937,20 @@ export default function ProfilePage() {
                     <button
                       type="button"
                       onClick={() => setPayoutType('bank')}
-                      className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
-                        payoutType === 'bank'
-                          ? 'bg-white text-primary shadow-sm'
-                          : 'text-gray-500 hover:text-gray-900'
-                      }`}
+                      className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${payoutType === 'bank'
+                        ? 'bg-white text-primary shadow-sm'
+                        : 'text-gray-500 hover:text-gray-900'
+                        }`}
                     >
                       Bank Account
                     </button>
                     <button
                       type="button"
                       onClick={() => setPayoutType('upi')}
-                      className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
-                        payoutType === 'upi'
-                          ? 'bg-white text-primary shadow-sm'
-                          : 'text-gray-500 hover:text-gray-900'
-                      }`}
+                      className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${payoutType === 'upi'
+                        ? 'bg-white text-primary shadow-sm'
+                        : 'text-gray-500 hover:text-gray-900'
+                        }`}
                     >
                       UPI ID
                     </button>
