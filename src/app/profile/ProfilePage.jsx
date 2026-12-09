@@ -782,7 +782,6 @@ export default function ProfilePage() {
             {user.kycStatus === 'PENDING' && (
               <div className="space-y-6 text-left">
                 <div className="bg-amber-50/50 p-4 border border-amber-200 rounded-2xl flex gap-3 text-amber-800 text-xs font-semibold leading-relaxed">
-                  <Loader2 className="h-5 w-5 text-amber-600 animate-spin shrink-0" />
                   <div>
                     <p className="font-extrabold uppercase">Documentation Submitted Successfully</p>
                     <p className="mt-1 text-gray-500 font-medium">
